@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anatomi Interaktif: Sales Audit Calibration & Test Rig</title>
+  <style>
+    :root {
+      --bg-color: #0b1120;
+      --card-bg: #1e293b;
+      --panel-bg: #0f172a;
+      --border-color: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #0284c7;
+      --accent-cyan: #06b6d4;
+      --accent-red: #ef4444;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0f172a 0%, #020617 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      z-index: 10;
+    }
+    header h1 { font-size: 15px; font-weight: 700; letter-spacing: 1px; font-family: var(--font-mono); display: flex; align-items: center; gap: 12px; }
+    header .badge { background: var(--accent-blue); padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; box-shadow: 0 0 10px rgba(2, 132, 199, 0.5); }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .viewport {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at 50% 40%, #1e293b 0%, #020617 100%);
+      padding: 20px;
+    }
+
+    svg {
+      max-width: 100%;
+      max-height: 100%;
+      filter: drop-shadow(0 25px 35px rgba(0,0,0,0.6));
+    }
+
+    /* Animasi SVG */
+    @keyframes moveConveyor { to { stroke-dashoffset: -40; } }
+    @keyframes spinGear { 100% { transform: rotate(360deg); } }
+    @keyframes spinGearRev { 100% { transform: rotate(-360deg); } }
+    @keyframes pulseBeam { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.7; } }
+    
+    .is-processing .conveyor-line { animation: moveConveyor 0.5s linear infinite; }
+    .is-processing .gear-fwd { animation: spinGear 1s linear infinite; }
+    .is-processing .gear-rev { animation: spinGearRev 1s linear infinite; }
+    .is-processing #scannerBeam { animation: pulseBeam 0.5s ease-in-out infinite; opacity: 1 !important; fill: url(#beamGradScanning) !important; }
+
+    .conveyor-line { transition: stroke-dashoffset 0.5s ease; }
+    .gear-fwd, .gear-rev { transform-origin: center; transition: transform 0.5s ease; }
+    #scannerBeam { transition: all 0.3s ease; }
+
+    /* Sidebar Styling */
+    .sidebar {
+      width: 420px;
+      background: var(--card-bg);
+      border-left: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 16px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      box-shadow: -5px 0 25px rgba(0,0,0,0.3);
+      z-index: 5;
+    }
+
+    .panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .panel::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 4px; height: 100%;
+      background: var(--accent-blue);
+    }
+
+    .panel-title {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed var(--border-color);
+      padding-bottom: 8px;
+    }
+
+    .tx-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .tx-btn {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 10px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      transition: all 0.3s;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .tx-btn:hover { border-color: var(--accent-cyan); color: var(--text-main); }
+    .tx-btn.active {
+      background: rgba(2, 132, 199, 0.2);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      font-weight: bold;
+      box-shadow: inset 0 0 10px rgba(6, 182, 212, 0.2);
+    }
+
+    .telemetry-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      background: rgba(0,0,0,0.2);
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+    .telemetry-label { color: var(--text-muted); }
+    .telemetry-value { font-weight: bold; text-align: right; }
+    
+    .val-pass { color: var(--accent-green); text-shadow: 0 0 8px rgba(16, 185, 129, 0.4); }
+    .val-fail { color: var(--accent-red); text-shadow: 0 0 8px rgba(239, 68, 68, 0.4); }
+    .val-warn { color: var(--accent-amber); text-shadow: 0 0 8px rgba(245, 158, 11, 0.4); }
+    .val-process { color: var(--accent-cyan); animation: pulseText 1s infinite; }
+
+    @keyframes pulseText { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .findings-box {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      background: #020617;
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      border-radius: 6px;
+      min-height: 70px;
+    }
+
+    .aje-box {
+      font-size: 11px;
+      background: #000;
+      border: 1px solid var(--accent-cyan);
+      padding: 12px;
+      border-radius: 6px;
+      color: #38bdf8;
+      white-space: pre-wrap;
+      position: relative;
+    }
+    .aje-box::after {
+      content: 'AJE TERMINAL';
+      position: absolute;
+      top: -6px; right: 10px;
+      background: var(--panel-bg);
+      font-size: 9px;
+      padding: 0 4px;
+      color: var(--accent-cyan);
+    }
+    
+    /* Status Badge in Panel */
+    .status-badge {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: bold;
+      background: rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>
+      <span class="badge">FIG 14-01</span>
+      SALES AUDIT CALIBRATION &amp; TEST RIG <span style="color:var(--text-muted); font-weight:normal;">| PT NMD</span>
+    </h1>
+    <div style="font-size: 11px; color: var(--accent-cyan); font-family: var(--font-mono); letter-spacing: 1px;">ARENS CH. 14 AUDIT SIMULATOR DYNAMIC</div>
+  </header>
+
+  <div class="main-container">
+    <div class="viewport" id="rigViewport">
+      <svg id="auditRigSvg" viewBox="0 0 1000 650" width="100%" height="100%">
+        <defs>
+          <linearGradient id="baseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <linearGradient id="structGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+          <linearGradient id="subjectGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0369a1"/>
+          </linearGradient>
+          <linearGradient id="beamGradScanning" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="beamGradPass" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#10b981" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="beamGradFail" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="beamGradWarn" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+          </linearGradient>
+          <pattern id="grid" width="40" height="23" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 40 11.5 L 20 23 L 0 11.5 Z" fill="none" stroke="#1e293b" stroke-width="0.8"/>
+          </pattern>
+        </defs>
+
+        <rect width="1000" height="650" fill="url(#grid)" opacity="0.4"/>
+        <ellipse cx="200" cy="500" rx="25" ry="12" fill="#000"/>
+        <ellipse cx="800" cy="500" rx="25" ry="12" fill="#000"/>
+        <ellipse cx="500" cy="590" rx="30" ry="15" fill="#000"/>
+        <ellipse cx="500" cy="410" rx="30" ry="15" fill="#000"/>
+
+        <polygon points="500,370 850,470 500,570 150,470" fill="url(#baseGrad)" stroke="#64748b" stroke-width="2"/>
+        <polygon points="150,470 500,570 500,585 150,485" fill="#020617" stroke="#334155"/>
+        <polygon points="500,570 850,470 850,485 500,585" fill="#0f172a" stroke="#334155"/>
+
+        <path d="M 250 440 L 750 440" stroke="#334155" stroke-width="30" stroke-linecap="round"/>
+        <path class="conveyor-line" d="M 250 440 L 750 440" stroke="#0f172a" stroke-width="30" stroke-dasharray="20 20" stroke-linecap="round"/>
+        <path d="M 250 425 L 750 425" stroke="#94a3b8" stroke-width="2" opacity="0.5"/>
+        <path d="M 250 455 L 750 455" stroke="#94a3b8" stroke-width="2" opacity="0.5"/>
+
+        <polygon points="450,545 520,525 570,540 500,560" fill="#78350f" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="465" y="548" fill="#fef3c7" font-size="9" font-family="monospace" font-weight="bold" transform="rotate(15 465 548)">TAG: PT-NMD-2023</text>
+
+        <rect x="230" y="240" width="22" height="190" fill="url(#structGrad)" stroke="#94a3b8" rx="4"/>
+        <rect x="748" y="240" width="22" height="190" fill="url(#structGrad)" stroke="#94a3b8" rx="4"/>
+        <rect x="240" y="255" width="520" height="12" fill="#334155" stroke="#64748b" rx="2"/>
+        <rect x="240" y="275" width="520" height="12" fill="#334155" stroke="#64748b" rx="2"/>
+
+        <!-- Chrono Cutoff Module -->
+        <g id="chronoModule" transform="translate(200, 360)">
+          <rect x="15" y="10" width="60" height="70" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+          <g transform="translate(35, 35)">
+            <g class="gear-fwd">
+              <circle cx="0" cy="0" r="15" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+              <path d="M-4,-20 L4,-20 L2,-15 L-2,-15 Z M-20,-4 L-20,4 L-15,2 L-15,-2 Z M20,-4 L20,4 L15,2 L15,-2 Z M-4,20 L4,20 L2,15 L-2,15 Z" fill="#94a3b8"/>
+              <circle cx="0" cy="0" r="5" fill="#0f172a"/>
+            </g>
+          </g>
+          <g transform="translate(58, 55)">
+            <g class="gear-rev">
+              <circle cx="0" cy="0" r="10" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+              <path d="M-3,-13 L3,-13 L1.5,-10 L-1.5,-10 Z M-13,-3 L-13,3 L-10,1.5 L-10,-1.5 Z M13,-3 L13,3 L10,1.5 L10,-1.5 Z M-3,13 L3,13 L1.5,10 L-1.5,10 Z" fill="#64748b"/>
+              <circle cx="0" cy="0" r="3" fill="#0f172a"/>
+            </g>
+          </g>
+          <text x="12" y="95" fill="#94a3b8" font-size="9" font-family="monospace" font-weight="bold">CUTOFF CAM</text>
+        </g>
+
+        <!-- Lapping Trap Module -->
+        <g id="lappingTrap" transform="translate(680, 340)">
+          <rect x="0" y="0" width="80" height="95" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <line x1="10" y1="25" x2="70" y2="25" stroke="#334155" stroke-width="2" stroke-dasharray="4 2"/>
+          <line x1="10" y1="45" x2="70" y2="45" stroke="#334155" stroke-width="2" stroke-dasharray="4 2"/>
+          <line x1="10" y1="65" x2="70" y2="65" stroke="#334155" stroke-width="2" stroke-dasharray="4 2"/>
+          
+          <rect id="lappingLiquid" x="10" y="85" width="60" height="0" fill="#b45309" opacity="0.85" style="transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);"/>
+          <rect x="10" y="25" width="60" height="60" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.3"/>
+          
+          <text x="8" y="15" fill="#fcd34d" font-size="9" font-family="monospace" font-weight="bold">LAPPING TRAP</text>
+          <text id="lappingDaysText" x="40" y="45" fill="#fff" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle" opacity="0.8">0 DAYS</text>
+        </g>
+
+        <!-- 3-Way Match Tumblers Assembly (Gantry) -->
+        <g id="gantry" transform="translate(420, 205)" style="transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);">
+          <polygon points="10,40 150,40 180,110 30,110" fill="url(#subjectGrad)" stroke="#38bdf8" stroke-width="2"/>
+          <polygon points="30,110 180,110 170,120 40,120" fill="#0284c7" />
+          
+          <rect x="70" y="120" width="60" height="8" fill="#e0f2fe" rx="4"/>
+          <polygon id="scannerBeam" points="70,128 130,128 200,230 0,230" fill="url(#beamGradPass)" opacity="0"/>
+
+          <g transform="translate(50, 75)">
+            <circle id="poLight" cx="0" cy="0" r="16" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="0" cy="0" r="12" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+            <text x="0" y="4" fill="#fff" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">PO</text>
+          </g>
+          
+          <g transform="translate(95, 75)">
+            <circle id="blLight" cx="0" cy="0" r="16" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="0" cy="0" r="12" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+            <text x="0" y="4" fill="#fff" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">BL</text>
+          </g>
+          
+          <g transform="translate(140, 75)">
+            <circle id="invLight" cx="0" cy="0" r="16" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="0" cy="0" r="12" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+            <text x="0" y="4" fill="#fff" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">INV</text>
+          </g>
+          
+          <text x="100" y="55" fill="#cffafe" font-size="9" font-family="monospace" font-weight="bold" text-anchor="middle" letter-spacing="1">3-WAY MATCH MODULE</text>
+        </g>
+
+        <!-- Audit Risk Dial Gauge -->
+        <g id="riskGauge" transform="translate(500, 110)">
+          <circle cx="0" cy="0" r="55" fill="#0f172a" stroke="#475569" stroke-width="4"/>
+          <circle cx="0" cy="0" r="50" fill="#1e293b"/>
+          
+          <path d="M -35 15 A 38 38 0 0 1 -15 -35" fill="none" stroke="#10b981" stroke-width="8"/>
+          <path d="M -15 -35 A 38 38 0 0 1 15 -35" fill="none" stroke="#f59e0b" stroke-width="8"/>
+          <path d="M 15 -35 A 38 38 0 0 1 35 15" fill="none" stroke="#ef4444" stroke-width="8"/>
+          
+          <g stroke="#94a3b8" stroke-width="1.5">
+            <line x1="-45" y1="0" x2="-40" y2="0" />
+            <line x1="-32" y1="-32" x2="-28" y2="-28" />
+            <line x1="0" y1="-45" x2="0" y2="-40" />
+            <line x1="32" y1="-32" x2="28" y2="-28" />
+            <line x1="45" y1="0" x2="40" y2="0" />
+          </g>
+
+          <line id="gaugeNeedle" x1="0" y1="0" x2="-28" y2="-28" stroke="#fff" stroke-width="3" stroke-linecap="round" style="transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55); transform-origin: 0px 0px;"/>
+          
+          <circle cx="0" cy="0" r="8" fill="#38bdf8"/>
+          <circle cx="0" cy="0" r="3" fill="#0f172a"/>
+          
+          <text x="0" y="-62" fill="#38bdf8" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle" letter-spacing="1">RISK LEVEL</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Sidebar UI -->
+    <div class="sidebar">
+      <div class="panel" style="border-left-color: var(--accent-blue);">
+        <div class="panel-title">
+          <span>Pilih Sampel Transaksi</span>
+          <span id="txStatusBadge" class="status-badge val-pass" style="background: rgba(16,185,129,0.1); border: 1px solid #10b981;">STANDBY</span>
+        </div>
+        <div class="tx-selector">
+          <button class="tx-btn active" onclick="simulateProcessing(1)">TRX-01</button>
+          <button class="tx-btn" onclick="simulateProcessing(2)">TRX-02</button>
+          <button class="tx-btn" onclick="simulateProcessing(3)">TRX-03</button>
+          <button class="tx-btn" onclick="simulateProcessing(4)">TRX-04</button>
+          <button class="tx-btn" onclick="simulateProcessing(5)">TRX-05</button>
+          <button class="tx-btn" onclick="simulateProcessing(6)">TRX-06</button>
+        </div>
+      </div>
+
+      <div class="panel" style="border-left-color: var(--accent-cyan);">
+        <div class="panel-title">Audit Telemetry Readout</div>
+        <div class="telemetry-row"><span class="telemetry-label">Pelanggan:</span><span id="txtCustomer" class="telemetry-value">RS Apotek Kimia</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">Nilai Faktur:</span><span id="txtAmount" class="telemetry-value">Rp 25.000.000</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">3-Way Match:</span><span id="txt3Way" class="telemetry-value val-pass">PASOK (OK)</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">Asersi Audit:</span><span id="txtAssertion" class="telemetry-value">Valid</span></div>
+        <div class="telemetry-row"><span class="telemetry-label">Penahanan Kas:</span><span id="txtLapping" class="telemetry-value val-pass">0 Hari</span></div>
+      </div>
+
+      <div class="panel" style="border-left-color: var(--accent-amber);">
+        <div class="panel-title">Hasil Investigasi Auditor</div>
+        <div id="txtFindings" class="findings-box">
+          Sistem siap. Silakan pilih sampel transaksi untuk memulai simulasi pengujian substantif (substantive testing).
+        </div>
+      </div>
+
+      <div class="panel" style="border-left-color: var(--accent-red); flex: 1;">
+        <div class="panel-title">Usulan Jurnal Penyesuaian (AJE)</div>
+        <div id="txtAje" class="aje-box">Waiting for data...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const colorPass = "#10b981"; // Emerald
+    const colorWarn = "#f59e0b"; // Amber
+    const colorFail = "#ef4444"; // Red
+    const colorIdle = "#1e293b"; // Slate
+
+    const data = {
+      1: {
+        customer: "RS Apotek Kimia", amount: "Rp 25.000.000", match: "MATCH (OK)", matchClass: "val-pass",
+        assertion: "Occurrence & Accuracy", lapping: "0 Hari", lappingClass: "val-pass",
+        findings: "Transaksi valid. Dokumen pendukung lengkap (PO-23/089, BL-23/8800, INV-23/1201). Pengendalian internal berfungsi efektif.",
+        aje: "Tidak ada usulan AJE (No Adjustment Required).",
+        po: colorPass, bl: colorPass, inv: colorPass, beamId: "url(#beamGradPass)",
+        needle: "rotate(-45deg)", status: "NORMAL", statusClass: "val-pass", statusBg: "rgba(16,185,129,0.1)", statusBorder: colorPass,
+        gantryX: 420, lappingH: 0
+      },
+      2: {
+        customer: "RS Harapan Sehat", amount: "Rp 150.000.000", match: "PLAFON OVER", matchClass: "val-warn",
+        assertion: "Valuation & Allocation", lapping: "0 Hari", lappingClass: "val-pass",
+        findings: "Plafon kredit Rp 100M terlampaui tanpa otorisasi sistem. Piutang >90 hari menunggak. Diperlukan pencadangan piutang ragu-ragu.",
+        aje: "AJE-05:\nDr. Beban Kerugian Piutang     Rp 15.000.000\n   Cr. Cadangan Kerugian Piutang  Rp 15.000.000",
+        po: colorPass, bl: colorPass, inv: colorWarn, beamId: "url(#beamGradWarn)",
+        needle: "rotate(0deg)", status: "WARNING", statusClass: "val-warn", statusBg: "rgba(245,158,11,0.1)", statusBorder: colorWarn,
+        gantryX: 380, lappingH: 0
+      },
+      3: {
+        customer: "Klinik Sejahtera Sentosa", amount: "Rp 50.000.000", match: "BL MISSING", matchClass: "val-fail",
+        assertion: "Occurrence (Fiktif)", lapping: "0 Hari", lappingClass: "val-pass",
+        findings: "Faktur INV-23/1203 diterbitkan tanpa bukti Surat Jalan (BL). Barang tidak pernah keluar gudang. Indikasi kuat Penjualan Fiktif / Fraud.",
+        aje: "AJE-01:\nDr. Pendapatan Penjualan       Rp 50.000.000\n   Cr. Piutang Usaha              Rp 50.000.000",
+        po: colorPass, bl: colorFail, inv: colorFail, beamId: "url(#beamGradFail)",
+        needle: "rotate(45deg)", status: "FIKTIF (FAIL)", statusClass: "val-fail", statusBg: "rgba(239,68,68,0.1)", statusBorder: colorFail,
+        gantryX: 470, lappingH: 0
+      },
+      4: {
+        customer: "RS Islam Mandiri", amount: "Rp 25.000.000", match: "PRICE ERROR", matchClass: "val-fail",
+        assertion: "Accuracy (Overbilling)", lapping: "0 Hari", lappingClass: "val-pass",
+        findings: "Kesalahan harga: SKU-MED-04 ditagih Rp 125.000, padahal Master Price List resmi Rp 95.000. Terjadi overbilling total Rp 6.000.000 atas 200 unit.",
+        aje: "AJE-02:\nDr. Pendapatan Penjualan       Rp 6.000.000\n   Cr. Piutang Usaha              Rp 6.000.000",
+        po: colorPass, bl: colorPass, inv: colorFail, beamId: "url(#beamGradFail)",
+        needle: "rotate(30deg)", status: "OVERBILLING", statusClass: "val-fail", statusBg: "rgba(239,68,68,0.1)", statusBorder: colorFail,
+        gantryX: 430, lappingH: 0
+      },
+      5: {
+        customer: "RS Citra Husada", amount: "Rp 12.000.000", match: "CUTOFF ERROR", matchClass: "val-fail",
+        assertion: "Cutoff / Timing", lapping: "0 Hari", lappingClass: "val-pass",
+        findings: "Faktur dibukukan 30 Des 2023, tetapi Surat Jalan (BL-23/8910) terbukti baru diserahkan ke kurir tanggal 3 Jan 2024. Pencatatan pendapatan prematur.",
+        aje: "AJE-03:\nDr. Pendapatan Penjualan       Rp 12.000.000\n   Cr. Piutang Usaha              Rp 12.000.000",
+        po: colorPass, bl: colorWarn, inv: colorFail, beamId: "url(#beamGradFail)",
+        needle: "rotate(25deg)", status: "CUTOFF ERROR", statusClass: "val-fail", statusBg: "rgba(239,68,68,0.1)", statusBorder: colorFail,
+        gantryX: 250, lappingH: 0
+      },
+      6: {
+        customer: "RS Bhakti Mulia", amount: "Rp 13.200.000", match: "UNBILLED", matchClass: "val-warn",
+        assertion: "Completeness", lapping: "17 Hari", lappingClass: "val-fail",
+        findings: "Barang telah keluar 30 Des 2023 (BL-23/8899) namun belum difakturkan (Unbilled). Selain itu, terdeteksi penundaan setor kas (Lapping) oleh kasir selama 17 hari.",
+        aje: "AJE-04:\nDr. Piutang Usaha              Rp 13.200.000\n   Cr. Pendapatan Penjualan       Rp 13.200.000",
+        po: colorPass, bl: colorPass, inv: colorWarn, beamId: "url(#beamGradWarn)",
+        needle: "rotate(35deg)", status: "LAPPING & UNBILLED", statusClass: "val-fail", statusBg: "rgba(239,68,68,0.1)", statusBorder: colorFail,
+        gantryX: 520, lappingH: 60
+      }
+    };
+
+    let isProcessing = false;
+
+    function simulateProcessing(id) {
+      if(isProcessing) return;
+      isProcessing = true;
+
+      // Update UI Buttons
+      document.querySelectorAll('.tx-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx + 1 === id);
+      });
+
+      const viewport = document.getElementById('rigViewport');
+      viewport.classList.add('is-processing');
+
+      // Set state to "ANALYZING..."
+      const badge = document.getElementById('txStatusBadge');
+      badge.innerText = "ANALYZING...";
+      badge.className = "status-badge val-process";
+      badge.style.background = "rgba(6, 182, 212, 0.1)";
+      badge.style.borderColor = "var(--accent-cyan)";
+
+      // Reset Lights and Scanner
+      document.getElementById('poLight').setAttribute('fill', colorIdle);
+      document.getElementById('blLight').setAttribute('fill', colorIdle);
+      document.getElementById('invLight').setAttribute('fill', colorIdle);
+      document.getElementById('scannerBeam').style.opacity = "1";
+      document.getElementById('scannerBeam').setAttribute('fill', 'url(#beamGradScanning)');
+      document.getElementById('gantry').setAttribute('transform', `translate(${data[id].gantryX}, 205)`);
+
+      // Clear Telemetry momentarily
+      document.getElementById('txtCustomer').innerText = "Loading data...";
+      document.getElementById('txtAmount').innerText = "---";
+      document.getElementById('txt3Way').innerText = "---";
+      document.getElementById('txtAssertion').innerText = "---";
+      document.getElementById('txtLapping').innerText = "---";
+      document.getElementById('txtFindings').innerText = "Menganalisis anomali transaksi dan dokumen sumber...";
+      document.getElementById('txtAje').innerText = "Calculating adjustments...";
+
+      // Simulasi delay 1.2 detik
+      setTimeout(() => {
+        applyData(id);
+        viewport.classList.remove('is-processing');
+        isProcessing = false;
+      }, 1200);
+    }
+
+    function applyData(id) {
+      const d = data[id];
+      
+      document.getElementById('txtCustomer').innerText = d.customer;
+      document.getElementById('txtAmount').innerText = d.amount;
+      document.getElementById('txt3Way').innerText = d.match;
+      document.getElementById('txt3Way').className = `telemetry-value ${d.matchClass}`;
+      document.getElementById('txtAssertion').innerText = d.assertion;
+      document.getElementById('txtLapping').innerText = d.lapping;
+      document.getElementById('txtLapping').className = `telemetry-value ${d.lappingClass}`;
+      document.getElementById('txtFindings').innerText = d.findings;
+      document.getElementById('txtAje').innerText = d.aje;
+
+      const badge = document.getElementById('txStatusBadge');
+      badge.innerText = d.status;
+      badge.className = `status-badge ${d.statusClass}`;
+      badge.style.background = d.statusBg;
+      badge.style.borderColor = d.statusBorder;
+
+      document.getElementById('poLight').setAttribute('fill', d.po);
+      document.getElementById('blLight').setAttribute('fill', d.bl);
+      document.getElementById('invLight').setAttribute('fill', d.inv);
+      
+      document.getElementById('scannerBeam').setAttribute('fill', d.beamId);
+      document.getElementById('scannerBeam').style.opacity = "0.7";
+      setTimeout(() => { document.getElementById('scannerBeam').style.opacity = "0"; }, 1500);
+
+      document.getElementById('gaugeNeedle').style.transform = d.needle;
+      
+      const lapping = document.getElementById('lappingLiquid');
+      lapping.setAttribute('height', d.lappingH);
+      lapping.setAttribute('y', 85 - d.lappingH);
+      document.getElementById('lappingDaysText').innerText = d.lapping === "0 Hari" ? "0 DAYS" : d.lapping.toUpperCase();
+      document.getElementById('lappingDaysText').setAttribute('y', 85 - d.lappingH - 5);
+      if(d.lappingH === 0) document.getElementById('lappingDaysText').setAttribute('y', 45);
+    }
+
+    window.onload = () => { applyData(1); };
+  </script>
+</body>
+</html>

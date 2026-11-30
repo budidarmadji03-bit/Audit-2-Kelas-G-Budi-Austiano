@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Living Book: Audit Siklus Penjualan PT Nusantara Medika Distribusi</title>
+  <style>
+    :root {
+      --paper-bg: #fdfbf7;
+      --paper-line: #e2d9cc;
+      --ink-dark: #1e293b;
+      --accent-blue: #0284c7;
+      --accent-green: #16a34a;
+      --accent-red: #dc2626;
+      --accent-amber: #d97706;
+      --font-mono: 'JetBrains Mono', Courier, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0f172a;
+      color: var(--ink-dark);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* TOP TOOLBAR */
+    .toolbar {
+      background: #090d16;
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #334155;
+    }
+    .toolbar-title { font-family: var(--font-mono); font-size: 13px; font-weight: bold; color: #38bdf8; }
+    .btn-tool {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #475569;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      margin-left: 6px;
+      transition: background 0.3s;
+    }
+    .btn-tool:hover { background: #0284c7; }
+
+    /* BOOK STAGE */
+    .stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1500px;
+      padding: 20px;
+    }
+
+    .book {
+      width: 100%;
+      max-width: 960px;
+      height: 80vh;
+      max-height: 600px;
+      background: var(--paper-bg);
+      border-radius: 8px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7);
+      display: flex;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+      border: 2px solid var(--paper-line);
+    }
+
+    /* PAGES */
+    .page {
+      width: 50%;
+      height: 100%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      position: relative;
+    }
+    
+    /* Scrollbar styling for pages */
+    .page::-webkit-scrollbar { width: 6px; }
+    .page::-webkit-scrollbar-track { background: transparent; }
+    .page::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    
+    .page-left { border-right: 2px dashed var(--paper-line); background: linear-gradient(to right, #f4ede2 0%, #fdfbf7 10%); }
+    .page-right { background: linear-gradient(to left, #f4ede2 0%, #fdfbf7 10%); }
+
+    h2 { font-size: 16px; color: #0f172a; border-bottom: 2px solid var(--accent-blue); padding-bottom: 4px; font-family: var(--font-mono); }
+    h3 { font-size: 13px; color: var(--accent-blue); margin-top: 6px; font-family: var(--font-mono); }
+    p, li { font-size: 12px; line-height: 1.5; color: #334155; }
+
+    /* POP-UP CARDBOARD STYLES */
+    .popup-card {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 12px;
+      box-shadow: 4px 6px 12px rgba(0,0,0,0.15);
+      transform: translateZ(20px);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .popup-card:hover { transform: translateZ(35px) scale(1.02); }
+
+    /* PREDICT THEN REVEAL FLAP */
+    .flap-container {
+      background: #f1f5f9;
+      border: 1px dashed var(--accent-blue);
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+    .flap-content { display: none; margin-top: 8px; font-size: 11.5px; color: #0284c7; background: #e0f2fe; padding: 8px; border-radius: 4px; }
+    .btn-reveal { background: var(--accent-blue); color: #fff; border: none; padding: 6px 10px; border-radius: 3px; font-size: 11px; cursor: pointer; transition: background 0.2s; font-family: var(--font-mono);}
+    .btn-reveal:hover { background: #0369a1; }
+
+    /* INTERACTIVE LAB CONTROLS */
+    .lab-control { background: #0f172a; color: #fff; padding: 12px; border-radius: 6px; font-family: var(--font-mono); font-size: 11px; }
+    .lab-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    
+    select {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px; outline: none; font-family: inherit; color: var(--ink-dark);
+    }
+
+    /* NAVIGATION BUTTONS */
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background: #090d16; border-top: 2px solid #334155; }
+    .nav-btn { background: var(--accent-blue); color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 12px; font-family: var(--font-mono); font-weight: bold; transition: opacity 0.3s, background 0.3s; }
+    .nav-btn:hover:not(:disabled) { background: #0369a1; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-num { color: #94a3b8; font-family: var(--font-mono); font-size: 12px; }
+
+    /* TEACHER MODE FULLSCREEN OVERLAY */
+    .teacher-mode .page-left { display: none; }
+    .teacher-mode .page-right { width: 100%; border-radius: 8px; background: #fdfbf7; }
+
+    /* RESPONSIVE DESIGN FOR MOBILE */
+    @media (max-width: 768px) {
+      .toolbar { flex-direction: column; gap: 10px; text-align: center; }
+      .book { flex-direction: column; height: 100%; max-height: none; box-shadow: none; border: none; overflow-y: auto; border-radius: 0;}
+      .stage { padding: 0; }
+      .page { width: 100%; height: auto; border-right: none; border-bottom: 2px dashed var(--paper-line); overflow: visible;}
+      .page-right { border-bottom: none; }
+      .teacher-mode .page-left { display: flex; } /* Disable teacher mode hiding on mobile */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-title">📖 LIVING BOOK 3D: AUDIT SIKLUS PENJUALAN (ARENS CH. 14 x PT NMD)</div>
+    <div>
+      <button class="btn-tool" onclick="toggleAudio()"><span id="audioIcon">🔊</span> SUARA</button>
+      <button class="btn-tool" onclick="toggleTeacherMode()">🎓 TEACHER MODE</button>
+    </div>
+  </div>
+
+  <!-- BOOK STAGE -->
+  <div class="stage">
+    <div class="book" id="bookStage">
+
+      <!-- CHAPTER 1: FENOMENA ANOMALI -->
+      <div id="ch1" class="chapter-view" style="display: flex; width: 100%; height: 100%;">
+        <div class="page page-left">
+          <h2>BAB 1: FENOMENA LABA VS KAS</h2>
+          <p>Banyak mahasiswa menganggap bahwa peningkatan saldo penjualan kredit secara otomatis mencerminkan kesehatan keuangan perusahaan yang prima.</p>
+          <div class="popup-card" style="border-left: 4px solid var(--accent-amber);">
+            <h3>📌 Mitos vs Realita Audit</h3>
+            <p><strong>Mitos:</strong> Penjualan tinggi = Kas pasti melimpah.</p>
+            <p><strong>Realita:</strong> Pada PT NMD, penjualan dilaporkan <bdi dir="ltr">Rp 8.450.000.000</bdi>, namun saldo kas terancam akibat transaksi prematur dan kecurangan kasir.</p>
+          </div>
+          <div class="flap-container">
+            <strong>❓ Towaqqa' thumma iksyif (Prediksi Auditor):</strong>
+            <p style="font-size: 11px; margin-top: 4px;">Apa yang terjadi jika faktur diterbitkan tanpa pengiriman fisik barang?</p>
+            <button class="btn-reveal" onclick="toggleFlap('flap1')" style="margin-top: 6px;">Buka Penjelasan</button>
+            <div id="flap1" class="flap-content">
+              Terjadi pelanggaran asersi <strong>Keterjadian (Occurrence)</strong>. Laba dan Piutang terdistorsi lebih saji (Overstatement).
+            </div>
+          </div>
+        </div>
+        <div class="page page-right">
+          <h2>LAB 3D: GENERATOR ANOMALI KAS</h2>
+          <div class="popup-card">
+            <h3>Simulasi Dampak Transaksi Fiktif</h3>
+            <div class="lab-control" style="margin-top: 10px;">
+              <div class="lab-row"><span>Sales Laporkan (Klien):</span><span id="valSalesKlien"><bdi dir="ltr">Rp 8.450.000.000</bdi></span></div>
+              <div class="lab-row"><span>Penjualan Fiktif (TRX-03):</span><span id="valFiktif" style="color:var(--accent-red)"><bdi dir="ltr">Rp 50.000.000</bdi></span></div>
+              <div class="lab-row"><span>Sales Audited Riil:</span><span id="valSalesRiil" style="color:var(--accent-green)"><bdi dir="ltr">Rp 8.400.000.000</bdi></span></div>
+            </div>
+          </div>
+          <div class="popup-card" style="margin-top: 10px; background: #f8fafc;">
+            <h3>Asersi Utama Arens Bab 14</h3>
+            <ul style="padding-left: 16px; margin-top: 6px;">
+              <li><strong>Occurrence:</strong> Keterjadian penjualan riil.</li>
+              <li><strong>Completeness:</strong> Seluruh pengiriman tercatat.</li>
+              <li><strong>Accuracy:</strong> Kesesuaian daftar harga resmi.</li>
+              <li><strong>Cutoff:</strong> Ketepatan tanggal pisah batas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAPTER 2: ARENS 4-PHASE & DIRECTION OF TESTS -->
+      <div id="ch2" class="chapter-view" style="display: none; width: 100%; height: 100%;">
+        <div class="page page-left">
+          <h2>BAB 2: ARAH PENGUJIAN AUDIT</h2>
+          <p>Pengujian transaksi penjualan sangat bergantung pada arah penelusuran dokumen pendukung (Direction of Testing).</p>
+          <div class="popup-card" style="border-left: 4px solid var(--accent-blue);">
+            <h3>🔍 Vouching (Keterjadian)</h3>
+            <p>Jurnal Penjualan &rarr; Faktur &rarr; Surat Jalan (BL) &rarr; PO.</p>
+            <p><i>Tujuan:</i> Memastikan tidak ada penjualan fiktif (Mencegah Overstatement).</p>
+          </div>
+          <div class="popup-card" style="border-left: 4px solid var(--accent-green); margin-top: 8px;">
+            <h3>🔍 Tracing (Kelengkapan)</h3>
+            <p>Surat Jalan (BL) &rarr; Faktur Penjualan &rarr; Jurnal Penjualan.</p>
+            <p><i>Tujuan:</i> Memastikan barang keluar gudang telah difakturkan (Mencegah Understatement).</p>
+          </div>
+        </div>
+        <div class="page page-right">
+          <h2>LAB 3D: SIMULATOR 3-WAY MATCH</h2>
+          <div class="popup-card">
+            <h3>Verifikasi 3 Dokumen Kunci</h3>
+            <div class="lab-control">
+              <div class="lab-row"><span>1. Customer PO:</span><span style="color:var(--accent-green)">TERSEDIA</span></div>
+              <div class="lab-row"><span>2. Bill of Lading (BL):</span><span id="sttBL" style="color:var(--accent-red)">HILANG (TRX-03)</span></div>
+              <div class="lab-row"><span>3. Sales Invoice:</span><span style="color:var(--accent-green)">TERBIT</span></div>
+            </div>
+            <button class="btn-reveal" style="width: 100%; margin-top: 10px; padding: 8px;" onclick="run3WayTest()">JALANKAN UJI 3-WAY MATCH</button>
+            <div id="res3Way" style="margin-top: 8px; font-size: 11px; font-weight: bold; color: var(--accent-red); min-height: 20px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAPTER 3: STOT & ANALISIS SAMPEL PT NMD -->
+      <div id="ch3" class="chapter-view" style="display: none; width: 100%; height: 100%;">
+        <div class="page page-left">
+          <h2>BAB 3: SAMPLING TRANSAKSI STOT</h2>
+          <p>Pengujian Substantif atas Transaksi (STOT) pada PT NMD menemukan 6 anomali utama dari sampel TRX-01 s.d. TRX-06.</p>
+          <div class="popup-card">
+            <h3>Daftar Harga Resmi Direksi (Master Price List)</h3>
+            <p style="font-size: 11px; margin-top: 6px;">SKU-MED-01 Syringe 3cc: <bdi dir="ltr">Rp 150.000</bdi></p>
+            <p style="font-size: 11px;">SKU-MED-02 Infusion Set: <bdi dir="ltr">Rp 220.000</bdi></p>
+            <p style="font-size: 11px;">SKU-MED-03 Rapid Test Kit: <bdi dir="ltr">Rp 1.250.000</bdi></p>
+            <p style="font-size: 11px;">SKU-MED-04 Surgical Gloves: <bdi dir="ltr">Rp 95.000</bdi></p>
+          </div>
+        </div>
+        <div class="page page-right">
+          <h2>LAB 3D: SCANNER ANOMALI AUDIT</h2>
+          <div class="popup-card">
+            <label style="font-size:11px; font-weight:bold;">Pilih Transaksi Sampel:</label>
+            <select id="selTx" style="width:100%; padding:8px; margin: 8px 0;" onchange="inspectTx()">
+              <option value="1">TRX-01: RS Prima Medika (Rp 7.500.000)</option>
+              <option value="2">TRX-02: RS Harapan Sehat (Plafon Kredit)</option>
+              <option value="3">TRX-03: Klinik Sejahtera (Penjualan Fiktif)</option>
+              <option value="4">TRX-04: RS Islam Mandiri (Overbilling Harga)</option>
+              <option value="5">TRX-05: RS Citra Husada (Anomali Cutoff)</option>
+              <option value="6">TRX-06: RS Bhakti Mulia (Unbilled Shipment)</option>
+            </select>
+            <div id="txDetails" class="lab-control" style="margin-top: 6px; line-height: 1.4;">
+              Status: Valid. Pengiriman riil tgl 15 Des 2023. Asersi Keterjadian terpenuhi.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAPTER 4: INVESTIGASI LAPPING KASIR -->
+      <div id="ch4" class="chapter-view" style="display: none; width: 100%; height: 100%;">
+        <div class="page page-left">
+          <h2>BAB 4: FRAUD LAPPING KASIR</h2>
+          <p>Kelemahan pemisahan tugas memicu terjadinya kecurangan penahanan penerimaan kas (Lapping Fraud).</p>
+          <div class="popup-card" style="border-left: 4px solid var(--accent-red);">
+            <h3>Modus Operandi Kasir Sdr. Hendra</h3>
+            <p style="margin-top:6px;">10 Des 2023: Kas diterima dari RS Sentosa Medika <bdi dir="ltr">Rp 18.500.000</bdi>.</p>
+            <p style="margin-top:6px;">Uang ditahan 17 hari untuk kepentingan pribadi dan baru disetor ke Bank Mandiri 27 Des 2023 untuk menutupi debitur lain.</p>
+          </div>
+        </div>
+        <div class="page page-right">
+          <h2>LAB 3D: RUTE SIMULASI LAPPING</h2>
+          <div class="popup-card">
+            <h3>Pengujian Penahanan Kas (Hold Days)</h3>
+            <div class="lab-control" style="margin-top:10px;">
+              <div class="lab-row"><span>Terima Kasir:</span><span>10 Des 2023</span></div>
+              <div class="lab-row"><span>Setor Bank Koran:</span><span>27 Des 2023</span></div>
+              <div class="lab-row"><span>Durasi Penahanan:</span><span style="color:var(--accent-red); font-weight:bold;">17 HARI</span></div>
+            </div>
+            <p style="font-size:11px; margin-top:12px; color:#64748b;"><strong>Rekomendasi:</strong> Terapkan sistem setoran harian wajib (Daily Banking Lockbox System) dan pisahkan fungsi penerimaan kas dengan pencatatan piutang.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAPTER 5: AUDIT CHALLENGE & WTB -->
+      <div id="ch5" class="chapter-view" style="display: none; width: 100%; height: 100%;">
+        <div class="page page-left">
+          <h2>BAB 5: REKAPITULASI AJE & WTB</h2>
+          <p>Seluruh koreksi audit (AJE-01 s.d. AJE-06) mengubah saldo Laba Bersih Audited PT NMD.</p>
+          <div class="popup-card">
+            <h3>Ringkasan AJE Net</h3>
+            <div style="display:grid; gap:4px; margin-top:8px;">
+              <p style="font-size:11px;">AJE-01: Reversal Fiktif Rp 50M</p>
+              <p style="font-size:11px;">AJE-02: Koreksi Overbilling Rp 6M</p>
+              <p style="font-size:11px;">AJE-03: Reversal Cutoff Rp 12M</p>
+              <p style="font-size:11px;">AJE-04: Akrual Unbilled Rp 13.2M</p>
+              <p style="font-size:11px;">AJE-05: Provisi Piutang Macet Rp 15M</p>
+              <p style="font-size:11px;">AJE-06: Penyesuaian PPh Badan Rp 4.29M</p>
+            </div>
+          </div>
+        </div>
+        <div class="page page-right">
+          <h2>AUDIT CHALLENGE QUIZ</h2>
+          <div class="popup-card">
+            <h3 id="quizQ" style="margin-bottom: 12px;">Berapa laba bersih audited PT NMD setelah AJE?</h3>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button class="btn-reveal" onclick="checkQuiz(false, this)">A. Rp 891.150.000</button>
+              <button class="btn-reveal" onclick="checkQuiz(true, this)">B. Rp 864.140.000</button>
+              <button class="btn-reveal" onclick="checkQuiz(false, this)">C. Rp 845.000.000</button>
+            </div>
+            <div id="quizRes" style="margin-top:12px; font-weight:bold; font-size:12px; min-height: 35px;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <div class="nav-bar">
+    <button id="btnPrev" class="nav-btn" onclick="changePage(-1)" disabled>&larr; SEBELUMNYA</button>
+    <span class="page-num" id="pageIndicator">BAB 1 / 5</span>
+    <button id="btnNext" class="nav-btn" onclick="changePage(1)">SELANJUTNYA &rarr;</button>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    let currentCh = 1;
+    const totalCh = 5;
+    let audioEnabled = true;
+
+    // Web Audio API Paper Sound Synthesizer
+    function playPaperSound() {
+      if (!audioEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        
+        // Simulating the swish of paper turning
+        osc.frequency.setValueAtTime(200, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.15);
+        
+        gain.gain.setValueAtTime(0.1, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.start();
+        osc.stop(ctx.currentTime + 0.15);
+      } catch (e) {
+        console.log("Audio Context not supported or interaction required first.");
+      }
+    }
+
+    function changePage(dir) {
+      // Hide current chapter
+      document.getElementById(`ch${currentCh}`).style.display = 'none';
+      
+      // Update chapter index
+      currentCh += dir;
+      
+      // Show new chapter
+      document.getElementById(`ch${currentCh}`).style.display = 'flex';
+
+      // Update Navigation State
+      document.getElementById('btnPrev').disabled = (currentCh === 1);
+      document.getElementById('btnNext').disabled = (currentCh === totalCh);
+      document.getElementById('pageIndicator').innerText = `BAB ${currentCh} / ${totalCh}`;
+
+      // Play Sound
+      playPaperSound();
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      document.getElementById('audioIcon').innerText = audioEnabled ? '🔊' : '🔇';
+    }
+
+    function toggleTeacherMode() {
+      document.body.classList.toggle('teacher-mode');
+    }
+
+    function toggleFlap(id) {
+      const f = document.getElementById(id);
+      f.style.display = (f.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function run3WayTest() {
+      const res = document.getElementById('res3Way');
+      res.innerText = 'AKSI AUDIT: DOKUMEN BL TIDAK ADA! TERDETEKSI PENJUALAN FIKTIF (TRX-03). ELIMINASI RP 50.000.000.';
+    }
+
+    const txData = {
+      1: "Status: Valid. Pengiriman riil tgl 15 Des 2023. Asersi Keterjadian terpenuhi.",
+      2: "Status: Plafon Kredit Jebol. Ditolak sistem, disetujui supervisor sepihak. AJE-05: Provisi Rp 15M.",
+      3: "Status: Fiktif / Bill & Hold. Tanpa dokumen pengiriman (BL). AJE-01: Reversal Sales Rp 50M.",
+      4: "Status: Overbilling Harga. Ditagih Rp 125.000 vs Resmi Rp 95.000. AJE-02: Reversal Sales Rp 6M.",
+      5: "Status: Cutoff Anomaly. Pengiriman 3 Jan 2024 dicatat di 2023. AJE-03: Reversal Sales Rp 12M.",
+      6: "Status: Unbilled Shipment. Pengiriman 30 Des 2023 belum difakturkan. AJE-04: Akrual Sales Rp 13.2M."
+    };
+
+    function inspectTx() {
+      const v = document.getElementById('selTx').value;
+      document.getElementById('txDetails').innerText = txData[v];
+    }
+
+    function checkQuiz(isCorrect, btn) {
+      const r = document.getElementById('quizRes');
+      
+      // Reset all buttons styling
+      const buttons = btn.parentElement.querySelectorAll('button');
+      buttons.forEach(b => {
+        b.style.background = 'var(--accent-blue)';
+      });
+
+      if (isCorrect) {
+        btn.style.background = 'var(--accent-green)';
+        r.innerText = '🎉 BENAR! Laba audited Rp 864.140.000 (Turun Rp 27.010.000 dari saldo klien). Bintang: ⭐⭐⭐⭐⭐';
+        r.style.color = 'var(--accent-green)';
+      } else {
+        btn.style.background = 'var(--accent-red)';
+        r.innerText = '❌ SALAH. Jawaban tepat adalah B (Rp 864.140.000). Silakan tinjau rekapitulasi AJE.';
+        r.style.color = 'var(--accent-red)';
+      }
+    }
+  </script>
+</body>
+</html>
