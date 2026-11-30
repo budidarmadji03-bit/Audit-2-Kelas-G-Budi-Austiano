@@ -1,0 +1,309 @@
+================================================================================
+LAPORAN HASIL AUDIT DOKUMEN DAN SIKLUS PENJUALAN - PT NUSANTARA MEDIKA DISTRIBUSI
+PERIODE PEMERIKSAAN: TAHUN BUKU BERAKHIR 31 DESEMBER 2023
+KANTOR AKUNTAN PUBLIK (KAP) HARYANTO, SURYA & REKAN
+================================================================================
+
+--------------------------------------------------------------------------------
+1. INFORMASI PENUGASAN AUDIT DAN ENTITAS KLIEN
+--------------------------------------------------------------------------------
+Nama Entitas Klien      : PT Nusantara Medika Distribusi (NMD)
+Jenis Usaha             : Distributor Alat Kesehatan dan Farmasi
+Periode Laporan Audit   : 1 Januari 2023 - 31 Desember 2023
+Nomor Indeks KKP        : AUD-2023/NMD/GEN-01
+Pelaksana Pemeriksaan   : Senior Audit Team / KAP Haryanto, Surya & Rekan
+Tanggal Penyelesaian    : 18 Januari 2024
+Penanggung Jawab        : Audit Engagement Lead (Partner)
+Kerangka Standar Audit  : SPAP / International Standards on Auditing (ISA)
+  - SA 240 (Tanggung Jawab Auditor Terkait Kecurangan)
+  - SA 300 (Perencanaan Audit Laporan Keuangan)
+  - SA 315 (Pengidentifikasian dan Penilaian Risiko Salah Saji Material)
+  - SA 320 (Materialitas dalam Perencanaan dan Pelaksanaan Audit)
+  - SA 330 (Respon Auditor Terhadap Risiko yang Dinilai)
+  - SA 450 (Evaluasi Atas Salah Saji yang Diidentifikasi Selama Audit)
+  - SA 500 (Bukti Audit)
+  - SA 505 (Konfirmasi Eksternal)
+  - SA 700 / SA 705 (Perumusan Opini Audit dan Modifikasi Opini)
+Kerangka Standar Akuntansi: PSAK 72 (Pendapatan dari Kontrak dengan Pelanggan),
+                            PSAK 71 (Instrumen Keuangan), PSAK 46 (Akuntansi Pajak)
+
+--------------------------------------------------------------------------------
+2. KERANGKA TEORITIS METODOLOGIS: SIKLUS AKUNTANSI VS SIKLUS AUDIT
+--------------------------------------------------------------------------------
+Berdasarkan tinjauan metodologi audit (Arens 18th Ed, Bab 14), terdapat perbedaan
+fundamental mengenai arah alur kerja (direction of testing) antara proses akuntansi
+yang dijalankan oleh manajemen klien dengan proses pemeriksaan auditor independen:
+
+A. Siklus Akuntansi (Accounting Cycle) - Alur Maju (Forward / Top-Down)
+   Proses dilakukan oleh manajemen dari transaksi fisik awal hingga penyusunan
+   laporan keuangan akhir:
+   [Dokumen Sumber] -> [Jurnal] -> [Buku Besar & Sub-Ledger] -> [Laporan Keuangan]
+   
+   Tahapan:
+   1. Dokumen Sumber: Penerbitan Purchase Order (PO), Bill of Lading (BL), Invoice.
+   2. Jurnal: Pencatatan ke Buku Jurnal Penjualan dan Penerimaan Kas.
+   3. Buku Besar (GL) & Sub-Ledger: Posting ke Akun 1120 (Piutang) & 4100 (Penjualan).
+   4. Laporan Keuangan: Pengikhtisaran menjadi Neraca dan Laporan Laba Rugi.
+
+B. Siklus Audit (Audit Cycle) - Alur Mundur (Backward / Bottom-Up)
+   Auditor membalikkan alur pencatatan akuntansi untuk memverifikasi keabsahan angka:
+   [Laporan Keuangan] -> [Buku Besar] -> [Sub-Ledger] -> [Jurnal] -> [Dokumen Sumber]
+
+C. Konsep Arah Pengujian (Directional Testing):
+   1. Vouching (Penelusuran Mundur):
+      - Arah: Dari Catatan Akuntansi / Jurnal -> Dokumen Sumber.
+      - Pengujian Asersi: Keterjadian (Occurrence) dan Keberadaan (Existence).
+      - Tujuan: Memastikan transaksi tidak fiktif / tidak dicatat lebih saji (overstatement).
+      - Kasus NMD: Vouching entri TRX-03 (Rp50.000.000) dari Jurnal Penjualan mundur
+        ke gudang mengungkap tidak adanya Surat Jalan (BL), membuktikan penjualan fiktif.
+
+   2. Tracing (Penelusuran Maju):
+      - Arah: Dari Dokumen Sumber (BL/Surat Jalan) -> Jurnal / Laporan Keuangan.
+      - Pengujian Asersi: Kelengkapan (Completeness).
+      - Tujuan: Memastikan seluruh barang yang dikirim telah dicatat (mencegah understatement).
+      - Kasus NMD: Tracing Surat Jalan BL-23/8899 (TRX-06) menemukan barang telah dikirim
+        pada 30 Desember 2023 namun belum diterbitkan faktur dan belum dicatat (unbilled).
+
+--------------------------------------------------------------------------------
+3. MATRIKS AMBANG BATAS MATERIALITAS AUDIT DAN PENILAIAN RISIKO
+--------------------------------------------------------------------------------
+Berdasarkan SA 320 dan SOP KAP, acuan penentuan ambang batas materialitas berbasis laba:
+
+A. Data Keuangan Sebelum Audit (Unadjusted Financial Figures):
+   - Total Aset                     : Rp8.450.000.000 (Laporan Umum) / Rp5.912.500.000 (Neraca WTB)
+   - Pendapatan Penjualan Alkes     : Rp12.850.000.000 (Total Entitas) / Rp8.450.000.000 (Alkes)
+   - Laba Sebelum Pajak (EBT)       : Rp1.240.000.000 (Laporan Umum) / Rp1.142.500.000 (WTB)
+   - Saldo Piutang Usaha Gross      : Rp1.875.000.000 (Laporan Umum) / Rp1.250.000.000 (WTB)
+   - Cadangan Penurunan Nilai       : (Rp35.000.000) / (Rp62.500.000)
+
+B. Perhitungan Matriks Materialitas (Materiality Calculation Matrix):
+   1. Planning Materiality (PM):
+      PM = 5% x Laba Sebelum Pajak (EBT Rp1.240.000.000) = Rp62.000.000.
+      (Acuan laba dipilih karena entitas berorientasi komersial).
+
+   2. Performance Materiality (TE / Tolerable Error):
+      TE = 60% x Planning Materiality (Rp62.000.000) = Rp37.200.000.
+      (Ditetapkan 60% mengingat Risiko Pengendalian awal dinilai Moderat-Tinggi).
+
+   3. Summary of Unadjusted Misstatements (SUM / Trivial Threshold):
+      SUM = 5% x Performance Materiality (Rp37.200.000) = Rp1.860.000.
+
+C. Logika Aturan Keputusan Evaluasi Salah Saji (Decision Tree Logic):
+   - Salah Saji <= Rp1.860.000                : Diabaikan (Trivial).
+   - Rp1.860.000 < Salah Saji <= Rp37.200.000 : Direkap pada SUM Sheet untuk akumulasi.
+   - Salah Saji > Rp37.200.000 (> TE)         : Wajib diajukan Jurnal Penyesuaian (AJE)
+                                                dan sampel pengujian diperluas.
+
+D. Penilaian Risiko Bawaan (Inherent Risk) & Pengendalian (Control Risk):
+   - Inherent Risk (IR) Penjualan: TINGGI (HIGH) - Sesuai SA 240, risiko fraud pengakuan
+     pendapatan di akhir tahun akibat target komisi penjualan yang agresif.
+   - Control Risk (CR) Awal: TINGGI (HIGH) - Adanya penyerahan barang tanpa otorisasi kredit
+     dan lemahnya verifikasi dokumen pencocokan 3-arah (3-Way Match).
+
+--------------------------------------------------------------------------------
+4. HASIL PENGUJIAN PENGENDALIAN INTERNAL (TEST OF CONTROLS - TOC)
+--------------------------------------------------------------------------------
+Auditor menguji efektivitas 4 (empat) titik pengendalian utama (Key Internal Controls):
+
+1. Otorisasi Batas Kredit:
+   Ditemukan override persetujuan kredit pada RS Harapan Sehat (TRX-02) sebesar Rp22.000.000
+   oleh Sales Supervisor tanpa persetujuan Departemen Kredit (Deviation Rate: 16,7%).
+
+2. Pencocokan 3-Arah (3-Way Match: PO vs. BL vs. Invoice):
+   Sistem ERP tidak memblokir pembuatan faktur otomatis saat Bill of Lading (BL) belum
+   diterbitkan (ditemukan pada TRX-03 Klinik Sejahtera Sentosa sebesar Rp50.000.000).
+
+3. Verifikasi Independen Harga Faktur:
+   Tidak ada verifikasi harga faktur terhadap Master Price List resmi Direksi (terbukti pada
+   TRX-04 RS Islam Mandiri, terjadi overbilling harga Rp125.000 vs resmi Rp95.000).
+
+4. Pemisahan Tugas (Segregation of Duties) & Investigasi Lapping Kasir:
+   Ditemukan perangkapan tugas kritikal: Kasir (Sdr. Hendra) bertindak sebagai penerima kas
+   sekaligus memegang akses ke modul Buku Pembantu Piutang (AR Subsidiary Ledger).
+   - Temuan Lapping: Penerimaan kas dari RS Sentosa Medika sebesar Rp18.500.000 pada tanggal
+     10 Desember 2023 baru didepositokan ke bank pada 27 Desember 2023 (ditahan 17 hari).
+   - Kas fisik ditahan sementara dan digunakan untuk menutup piutang jatuh tempo lainnya.
+
+Simpulan TOC: Pengendalian Internal Siklus Penjualan dinilai TIDAK EFEKTIF (Control Risk = HIGH).
+Auditor memutuskan menerapkan Substantive Approach penuh dengan memperluas pengujian rinci.
+
+--------------------------------------------------------------------------------
+5. HASIL PENGUJIAN SUBSTANTIF TRANSAKSI (STOT & 3-WAY MATCHING)
+--------------------------------------------------------------------------------
+Evaluasi pengujian sampel transaksi penjualan bulan Desember 2023 (TRX-01 s.d. TRX-06):
+
+1. TRX-01 (Faktur INV-23/1201 - RS Prima Medika):
+   - Nilai: Rp7.500.000 (50 Box SKU-MED-01 @ Rp150.000).
+   - Dokumen: PO-RPM-881 & Surat Jalan BL-23/8841 tanggal 15 Desember 2023.
+   - Hasil: Valid, pengiriman dan otorisasi sesuai. Asersi Keterjadian terpenuhi. (Selisih: Rp0).
+
+2. TRX-02 (Faktur INV-23/1202 - RS Harapan Sehat):
+   - Nilai: Rp22.000.000 (100 Box SKU-MED-02 @ Rp220.000).
+   - Hasil: Plafon kredit dilanggar. Debitur menunggak >90 hari (total piutang Rp142.000.000).
+   - Hasil Konfirmasi & Subsequent Cash: Tidak ada pembayaran hingga Feb 2024 (likuidasi).
+   - Asersi Dilanggar: Penilaian / Kolektibilitas (Valuation). Usulan AJE-05 ECL Rp15.000.000.
+
+3. TRX-03 (Faktur INV-23/1203 - Klinik Sejahtera Sentosa):
+   - Nilai Jurnal Klien: Rp50.000.000 (40 Kit SKU-MED-03 @ Rp1.250.000).
+   - Temuan Audit: Tidak ada Surat Jalan (BL). Barang fisik masih tersimpan di gudang.
+   - Hasil Konfirmasi: Debitur menyatakan tidak pernah memesan/menerima barang (Selisih Rp50jt).
+   - Evaluasi Materialitas: Rp50.000.000 > TE (Rp37.200.000). Terjadi overstatement material.
+   - Asersi Dilanggar: Keterjadian (Occurrence). Wajib dieliminasi penuh (AJE-01).
+
+4. TRX-04 (Faktur INV-23/1204 - RS Islam Mandiri):
+   - Nilai Jurnal Klien: Rp25.000.000 (200 Kotak SKU-MED-04 @ Rp125.000/kotak).
+   - Temuan Audit: Master Price List resmi menetapkan Rp95.000/kotak. Nilai riil Rp19.000.000.
+   - Hasil Konfirmasi: Debitur menolak overbilling sebesar Rp6.000.000.
+   - Evaluasi Materialitas: Rp6.000.000 > SUM (Rp1.860.000).
+   - Asersi Dilanggar: Keakurasian (Accuracy). Wajib dikoreksi (AJE-02).
+
+5. TRX-05 (Faktur INV-23/1205 - RS Citra Husada):
+   - Nilai Jurnal Klien: Rp12.000.000 (80 Box SKU-MED-01 @ Rp150.000).
+   - Temuan Audit: Surat Jalan BL-23/8910 mencatat pengiriman tanggal 3 Januari 2024 (FOB Dest).
+   - Hasil Konfirmasi: Debitur mencatat transaksi per 3 Januari 2024 saat barang tiba.
+   - Evaluasi Materialitas: Rp12.000.000 > SUM (Rp1.860.000).
+   - Asersi Dilanggar: Pisah Batas (Timing/Cutoff). Wajib direverse ke tahun 2024 (AJE-03).
+
+6. TRX-06 (Surat Jalan BL-23/8899 - RS Bhakti Mulia):
+   - Kondisi Klien: Belum dicatat di jurnal / belum difakturkan (Unbilled shipment).
+   - Nilai Seharusnya: Rp13.200.000 (60 Box SKU-MED-02 @ Rp220.000, dikirim 30 Des 2023).
+   - Evaluasi Materialitas: Rp13.200.000 > SUM (Rp1.860.000). Understatement pendapatan.
+   - Asersi Dilanggar: Kelengkapan (Completeness). Wajib diakrual (AJE-04).
+
+Ringkasan Selisih Moneter Sampel Teruji:
+- Total Nilai Jurnal Klien  : Rp116.500.000
+- Total Nilai Seharusnya    : Rp61.700.000
+- Total Salah Saji Bersih   : Rp54.800.000 (Overstatement Penjualan Sampel)
+
+--------------------------------------------------------------------------------
+6. REKAPITULASI USULAN JURNAL PENYESUAIAN AUDIT (PROPOSED AJE SCHEDULE - SA 450)
+--------------------------------------------------------------------------------
+Seluruh penyesuaian audit yang telah disetujui auditor dan dibukukan dalam Working Trial Balance:
+
+1. AJE-01 (Koreksi Transaksi TRX-03 - Klinik Sejahtera Sentosa):
+   [D] Pendapatan Penjualan Alkes (Akun 4100)       Rp50.000.000
+       [K] Piutang Usaha (Akun 1120)                             Rp50.000.000
+   (Koreksi eliminasi penjualan fiktif/prematur tanpa dokumen pengiriman barang).
+   Dasar: PSAK 72 (Pengalihan pengendalian barang belum terjadi).
+
+2. AJE-02 (Koreksi Transaksi TRX-04 - RS Islam Mandiri):
+   [D] Pendapatan Penjualan Alkes (Akun 4100)       Rp6.000.000
+       [K] Piutang Usaha (Akun 1120)                             Rp6.000.000
+   (Koreksi kelebihan penagihan harga faktur vs Master Price List resmi).
+   Dasar: PSAK 72 (Keakurasian Faktur Komersial & Imbalan Transaksi).
+
+3. AJE-03 (Koreksi Transaksi TRX-05 - RS Citra Husada):
+   [D] Pendapatan Penjualan Alkes (Akun 4100)       Rp12.000.000
+       [K] Piutang Usaha (Akun 1120)                             Rp12.000.000
+   (Reversal pisah batas atas pengiriman fisik yang terjadi 3 Januari 2024).
+   Dasar: PSAK 72 / SA 500 (Pisah batas pengakuan pendapatan).
+
+4. AJE-04 (Koreksi Transaksi TRX-06 - RS Bhakti Mulia):
+   [D] Piutang Usaha (Akun 1120)                    Rp13.200.000
+       [K] Pendapatan Penjualan Alkes (Akun 4100)                Rp13.200.000
+   (Akrual penjualan atas barang terkirim 30 Des 2023 yang belum difakturkan).
+   Dasar: PSAK 72 (Asersi Kelengkapan Pendapatan Akrual).
+
+5. AJE-05 (Penyesuaian Kerugian Piutang TRX-02 - RS Harapan Sehat):
+   [D] Beban Kerugian Penurunan Nilai (Akun 6200)   Rp15.000.000
+       [K] Cadangan Penurunan Nilai Piutang (1129)              Rp15.000.000
+   (Pencatatan kerugian piutang macet >90 hari tanpa pelunasan subsequent).
+   Dasar: PSAK 71 (Expected Credit Loss / Kerugian Kredit Ekspektasian).
+
+6. AJE-06 (Penyesuaian Pajak Penghasilan Badan / PPh 29):
+   [D] Utang Pajak Penghasilan / Beban Akrual (2120) Rp4.290.000
+       [K] Beban Pajak Penghasilan Badan (Akun 7100)             Rp4.290.000
+   (Penyesuaian taksiran PPh Badan 22% atas penurunan laba kena pajak Rp19.500.000 / Rp69.800.000).
+   Dasar: PSAK 46 (Akuntansi Pajak Penghasilan).
+
+--------------------------------------------------------------------------------
+7. REKONSILIASI KEUANGAN DENGAN SALDO FINAL AUDITED
+--------------------------------------------------------------------------------
+A. Rekonsiliasi Laporan Posisi Keuangan (Neraca) per 31 Desember 2023:
+--------------------------------------------------------------------------------
+Kode  Nama Akun                  Saldo Klien (Rp)     Koreksi AJE Net    Saldo Audited (Rp)
+--------------------------------------------------------------------------------
+1110  Kas dan Setara Kas           450.000.000              0              450.000.000
+1120  Piutang Usaha              1.250.000.000        -54.800.000        1.195.200.000
+1129  Cadangan Kerugian Piutang    -62.500.000        -15.000.000          -77.500.000
+1130  Persediaan Barang Medis    1.850.000.000        +38.500.000        1.888.500.000
+1140  Biaya Dibayar di Muka         75.000.000              0               75.000.000
+--------------------------------------------------------------------------------
+      TOTAL ASET LANCAR          3.562.500.000        -31.300.000        3.531.200.000
+1210  Aset Tetap (Nilai Perolehan)3.200.000.000              0            3.200.000.000
+1219  Akumulasi Penyusutan        -850.000.000              0             -850.000.000
+--------------------------------------------------------------------------------
+      TOTAL ASET                 5.912.500.000        -31.300.000        5.881.200.000
+================================================================================
+2110  Utang Usaha                  780.000.000              0              780.000.000
+2120  Beban Akrual & Utang Pajak   145.000.000         -4.290.000          140.710.000
+      TOTAL LIABILITAS             925.000.000         -4.290.000          920.710.000
+3110  Modal Saham                3.500.000.000              0            3.500.000.000
+3210  Saldo Laba                 1.487.500.000        -27.010.000        1.460.490.000
+      TOTAL EKUITAS              4.987.500.000        -27.010.000        4.960.490.000
+--------------------------------------------------------------------------------
+      TOTAL LIABILITAS & EKUITAS  5.912.500.000        -31.300.000        5.881.200.000
+================================================================================
+
+B. Rekonsiliasi Laporan Laba Rugi Komprehensif per 31 Desember 2023:
+--------------------------------------------------------------------------------
+Kode  Nama Akun                  Saldo Klien (Rp)     Koreksi AJE Net    Saldo Audited (Rp)
+--------------------------------------------------------------------------------
+4100  Pendapatan Penjualan Alkes 8.450.000.000        -54.800.000        8.395.200.000
+5100  Beban Pokok Penjualan (HPP)-5.492.500.000        +38.500.000       -5.454.000.000
+--------------------------------------------------------------------------------
+      LABA KOTOR (GROSS PROFIT)  2.957.500.000        -16.300.000        2.941.200.000
+6100  Beban Operasional & Sales -1.250.000.000              0           -1.250.000.000
+6200  Beban Kerugian Piutang       -45.000.000        -15.000.000          -60.000.000
+6300  Beban Umum & Administrasi   -520.000.000              0             -520.000.000
+--------------------------------------------------------------------------------
+      LABA OPERASIONAL SEBELUM PAJAK 1.142.500.000    -31.300.000        1.111.200.000
+7100  Beban Pajak Penghasilan (22%) -251.350.000       +4.290.000         -247.060.000
+--------------------------------------------------------------------------------
+      LABA BERSIH TAHUN BERJALAN   891.150.000        -27.010.000          864.140.000
+================================================================================
+
+--------------------------------------------------------------------------------
+8. MEMORANDUM TEMUAN AUDIT DAN DEFISIENSI PENGENDALIAN INTERNAL (SA 265)
+--------------------------------------------------------------------------------
+Temuan 1: Pengakuan Pendapatan Prematur Tanpa Pengiriman Barang (Keterjadian & Cutoff)
+- Kondisi: Ditemukan faktur penjualan INV-23/1203 (Rp50.000.000) yang dicatat tanpa Surat Jalan,
+  serta TRX-05 (Rp12.000.000) dengan pengiriman fisik riil 3 Januari 2024.
+- Kriteria: PSAK 72 mensyaratkan pendapatan diakui hanya saat pengalihan pengendalian terjadi.
+- Akibat: Overstatement penjualan Rp62.000.000 dan piutang usaha Rp62.000.000 sebelum audit.
+- Rekomendasi: Manajemen wajib menerapkan kontrol otomatis pada ERP yang mengunci penerbitan
+  faktur sebelum nomor Surat Jalan (BL) terverifikasi oleh bagian gudang.
+
+Temuan 2: Kelemahan Pemisahan Tugas (Segregation of Duties) & Praktik Lapping Kasir
+- Kondisi: Kasir merangkap sebagai pemegang AR Sub-ledger dan menahan kas Rp18.500.000 selama 17 hari.
+- Kriteria: Kerangka COSO mensyaratkan pemisahan tegas fungsi penyimpanan aset dan pencatatan.
+- Akibat: Risiko penyalahgunaan kas dan ketidakakuratan saldo piutang secara berkelanjutan.
+- Rekomendasi: Mencabut hak akses kasir ke modul piutang, serta menerapkan kewajiban setoran
+  harian ke bank (daily banking deposit lockbox) dan rekonsiliasi harian independen.
+
+--------------------------------------------------------------------------------
+9. KERANGKA KEPUTUSAN PERUMUSAN OPINI AUDIT (SA 700 / SA 705)
+--------------------------------------------------------------------------------
+Evaluasi Dampak Akumulasi Salah Saji:
+Total salah saji penjualan sebelum audit mencapai Rp54.800.000. Nilai ini melebihi Tolerable Error
+(TE Rp37.200.000), tetapi berada di bawah Planning Materiality (PM Rp62.000.000).
+
+Skenario Keputusan Opini Auditor:
+
+SKENARIO A (MANAJEMEN MENYETUJUI SELURUH USULAN AJE 01 S.D. AJE 06):
+Apabila Direksi PT Nusantara Medika Distribusi menyetujui dan membukukan seluruh Usulan Jurnal
+Penyesuaian Audit (AJE-01 hingga AJE-06) ke dalam laporan keuangan per 31 Desember 2023:
+- Laporan Keuangan final terbebas dari salah saji material.
+- Rekomendasi Opini: OPINI WAJAR TANPA PENGEQUALIAN (UNMODIFIED / CLEAN OPINION).
+
+SKENARIO B (MANAJEMEN MENOLAK AJE-01 ELEMINASI PENJUALAN FIKTIF RP50.000.000):
+Apabila manajemen menolak mengoreksi penyesuaian material AJE-01 (Rp50.000.000 > TE Rp37.200.000):
+- Terdapat salah saji material yang belum dikoreksi pada akun Pendapatan dan Piutang Usaha.
+- Rekomendasi Opini: OPINI WAJAR DENGAN PENGEQUALIAN (QUALIFIED OPINION) sesuai SA 705,
+  disertai Paragraf Basis untuk Opini Wajar dengan Pengecualian.
+
+================================================================================
+Dibuat oleh : Tim Auditor Senior Siklus Penjualan
+Direviu oleh: Audit Engagement Lead / Partner KAP Haryanto, Surya & Rekan
+Tanggal     : 18 Januari 2024
+================================================================================
